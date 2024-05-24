@@ -747,18 +747,18 @@ div.WordSection1
 
 Имя устройства | IPv4 | NIC
 -- | -- | --
-CLI | 33.33.33.33/24 (Static or DHCP) | ISP-CLI
+CLI   . | 33.33.33.33/24 (Static or DHCP) | ISP-CLI
 44.44.44.2/24 | CLI-HQ
-ISP | DHCP | INTERNET
+ISP   .   .   . | DHCP | INTERNET
 11.11.11.1/24 | ISP-HQ
 22.22.22.1/24 | ISP-BR
 33.33.33.1/24 | ISP-CLI
-HQ-R | 11.11.11.11/24 (Static or DHCP) | ISP-HQ
+HQ-R   .   .   . | 11.11.11.11/24 (Static or DHCP) | ISP-HQ
 192.168.100.1/26 | HQ
 44.44.44.1/24 | CLI-HQ
 172.16.100.1/24 | TUNNEL
 HQ-SRV | 192.168.100.2/26   (DHCP) | HQ
-BR-R | 22.22.22.22/24   (Static or DHCP) | ISP-BR
+BR-R   .   . | 22.22.22.22/24   (Static or DHCP) | ISP-BR
 192.168.200.1/28 | BR
 172.16.100.2/24 | TUNNEL
 BR-SRV | 192.168.200.2/28 | BR
@@ -771,4 +771,3 @@ HQ-AD | 192.168.100.2/26 | HQ
 </body>
 
 </html>
-
