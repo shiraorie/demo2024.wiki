@@ -11,6 +11,7 @@ DEMO2024
 HQ-R:
 Задаём сразу FQDN - выбор имени домена произвольный:
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/81ca4411-83bc-448d-aa7c-bf2721049532)
+Далее настроим ip адресацию, ip адреса сделаем для всех уникальными но пока и так сойдет
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
@@ -797,3 +798,39 @@ HQ-AD | 192.168.100.2/26 | HQ
 </body>
 
 </html>
+Чтобы настроить адресацию переходим:
+![image](https://github.com/shiraorie/demo2024/assets/170707279/cdacb9a5-2107-49cc-b8b0-49dd3852ca30)
+Ens18 идет к ISP, ens19 к HQ-SRV, ens20 это временное подключение к CLi
+![image](https://github.com/shiraorie/demo2024/assets/170707279/5d082051-1cc5-4c5d-9bc7-13880a812628)
+Далее настроим NAT,
+![image](https://github.com/shiraorie/demo2024/assets/170707279/4f107767-2ae4-4bdf-a8e4-d551aa213d68)
+![image](https://github.com/shiraorie/demo2024/assets/170707279/91f7547e-13ca-4ba3-95a1-49506e764270)
+Сразу как закончили с конфигурацией, не забудьте поставить nftables в автозагрузку, а также перезапустить его.
+![image](https://github.com/shiraorie/demo2024/assets/170707279/70afa587-b225-4dc4-8bc4-2c39f578f725)
+В заключении мы должны разрешить kernel нашей ВМ HQ разрешить пересылать пакеты с одного интерфейса на другой. Для этого перейдем в файл sysctl
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b6dea727-35e1-4df8-85aa-1fbb9cc2da94)
+Здесь необходимо раскомментить строчку net.ipv4.ip_forwrd=1 и тоже самое только для ipv6
+![image](https://github.com/shiraorie/demo2024/assets/170707279/c93d8683-ac89-4691-9eb9-8325990a1845)
+После мы пишем sysctl –p
+![image](https://github.com/shiraorie/demo2024/assets/170707279/f7b3ca9f-98f5-4329-9f14-b10aa00f5d89)
+Теперь настроим gre туннель между HQ-R и BR-R. Для это перейдем обратно в network interfaces
+![image](https://github.com/shiraorie/demo2024/assets/170707279/29dcbda0-6ba1-4cc4-9904-9de2c138069c)
+Не забываем перезапустить интерфейс после настройки
+Продолжаем настраивать данный маршрутизатор:
+•	Обновим списки пакетов и установим frr для реализации динамической внутренней маршрутизации:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/3b2adcf3-3450-4a1c-a245-5249a3b84365)
+•	В файле /etc/frr/daemons - включим поддержку OSPFv2 (IPv4) и OSPFv3 (для тех кто трогает IPv6):
+![image](https://github.com/shiraorie/demo2024/assets/170707279/7eb93143-6512-44f8-9714-5ede789c8d1d)
+•	После чего включаем и добавляем в автозагрузку службу frr
+![image](https://github.com/shiraorie/demo2024/assets/170707279/2031b187-7c3b-4b28-ad16-28aa630d1b7f)
+1.	Переходим к настройки OSPF
+2.	Настраиваем OSPFv2
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b31df507-ec74-4142-b597-55a8096e6f61)
+![image](https://github.com/shiraorie/demo2024/assets/170707279/6f32c1d9-455b-4be8-9c96-8da524955d15)
+Можем выходить из frr и перезапускаем его
+![image](https://github.com/shiraorie/demo2024/assets/170707279/40d21f16-23e4-49c3-895f-6db934e85247)
+Практически аналогично настраивается BR-R
+![image](https://github.com/shiraorie/demo2024/assets/170707279/9786ece9-cc50-4d82-abc2-8ce1847110d0)
+![image](https://github.com/shiraorie/demo2024/assets/170707279/2e3bf1e5-d6ba-41bd-8460-b31458bb3356)
+![image](https://github.com/shiraorie/demo2024/assets/170707279/fee2e617-4a02-4e05-95a3-fcb8322306aa)
