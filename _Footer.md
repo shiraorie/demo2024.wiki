@@ -744,10 +744,6 @@ div.WordSection1
 <body lang=RU style='tab-interval:35.4pt'>
 <!--StartFragment-->
 
-<p class=MsoNormal>Далее настроим <span lang=EN-US style='mso-ansi-language:
-EN-US'>ip</span> адресацию, <span lang=EN-US style='mso-ansi-language:EN-US'>ip</span>
-адреса сделаем для всех уникальными но пока и так сойдет<o:p></o:p></p>
-
 
 Имя устройства | IPv4 | NIC
 -- | -- | --
@@ -771,11 +767,8 @@ HQ-AD | 192.168.100.2/26 | HQ
 
 
 
-<p class=MsoNormal><o:p>&nbsp;</o:p></p>
-
-<p class=MsoNormal>Чтобы настроить адресацию переходим:<o:p></o:p></p>
-
 <!--EndFragment-->
 </body>
 
 </html>
+
