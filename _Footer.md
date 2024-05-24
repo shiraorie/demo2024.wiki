@@ -1278,5 +1278,11 @@ Samba-tool domain provision --realm=demo.prof --domain=demo –adminpass=”PAss
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/55ee6c4f-4950-4185-a1fb-4033ac7a1101)
 
+CLI:
+Ставим необходимые пакеты:
+Установим пакет task-auth-ad-sssd:
+apt-get update && apt-get install -y task-auth-ad-sssd
+•	Переходим к редактированию временного соединения и в качестве DNS-сервера прописываем адрес HQ-SRV, а также указываем поисковый домен:
+
 
 
