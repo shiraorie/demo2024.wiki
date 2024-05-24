@@ -737,6 +737,28 @@ div.WordSection1
 	mso-hansi-theme-font:minor-latin;
 	mso-bidi-font-family:"Times New Roman";
 	mso-bidi-theme-font:minor-bidi;}
+table.MsoTableGrid
+	{mso-style-name:"Сетка таблицы";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-priority:39;
+	mso-style-unhide:no;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Calibri",sans-serif;
+	mso-ascii-font-family:Calibri;
+	mso-ascii-theme-font:minor-latin;
+	mso-hansi-font-family:Calibri;
+	mso-hansi-theme-font:minor-latin;
+	mso-bidi-font-family:"Times New Roman";
+	mso-bidi-theme-font:minor-bidi;}
 </style>
 <![endif]-->
 </head>
@@ -747,22 +769,26 @@ div.WordSection1
 
 Имя устройства | IPv4 | NIC
 -- | -- | --
-CLI   . | 33.33.33.33/24 (Static or DHCP) | ISP-CLI
-44.44.44.2/24 | CLI-HQ
-ISP   .   .   . | DHCP | INTERNET
-11.11.11.1/24 | ISP-HQ
-22.22.22.1/24 | ISP-BR
-33.33.33.1/24 | ISP-CLI
-HQ-R   .   .   . | 11.11.11.11/24 (Static or DHCP) | ISP-HQ
-192.168.100.1/26 | HQ
-44.44.44.1/24 | CLI-HQ
-172.16.100.1/24 | TUNNEL
+ISP | DHCP | INTERNET
+  | 11.11.11.1/24 | ISP-HQ
+  | 22.22.22.1/24 | ISP-BR
+  | 33.33.33.1/24 | ISP-CLI
+  |   |  
+HQ-R | 11.11.11.11/24 (Static or DHCP) | ISP-HQ
+  | 192.168.100.1/26 | HQ
+  | 44.44.44.1/24 | CLI-HQ
+  | 172.16.100.1/24 | TUNNEL
+  |   |  
 HQ-SRV | 192.168.100.2/26   (DHCP) | HQ
-BR-R   .   . | 22.22.22.22/24   (Static or DHCP) | ISP-BR
-192.168.200.1/28 | BR
-172.16.100.2/24 | TUNNEL
+  |   |  
+BR-R | 22.22.22.22/24   (Static or DHCP) | ISP-BR
+  | 192.168.200.1/28 | BR
+  | 172.16.100.2/24 | TUNNEL
+  |   |  
 BR-SRV | 192.168.200.2/28 | BR
+  |   |  
 HQ-CLI | 192.168.100.5/26 (DHCP) | HQ
+  |   |  
 HQ-AD | 192.168.100.2/26 | HQ
 
 
