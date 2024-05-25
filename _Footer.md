@@ -3563,3 +3563,282 @@ style='font-size:11.5pt;font-family:Consolas;color:black'><o:p></o:p></span></pr
 </body>
 
 </html>
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/a6e0fef3-d081-41c1-953d-d8626ab98f38)
+
+git branch --track MOODLE_403_STABLE origin/MOODLE_403_STABLE
+•	проверяем:
+git checkout MOODLE_403_STABLE
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b1822e26-0a46-42ed-b0de-a249af282c42)
+
+•	Копируем локальный репозиторий в /var/www/html/:
+cd ../
+cp -R moodle /var/www/html/
+•	Создаём необходимую структуру каталагов для корректной установки и работы Moodle:
+mkdir /var/moodledata
+chown -R nobody /var/moodledata
+chmod -R 777 /var/moodledata
+chmod -R 0755 /var/www/html/moodle
+chown -R apache2:apache2 /var/www/html/moodle
+•	Описываем конфигурационный файл для веб-сервера Apache:
+Nano /etc/apache2/sites-available/moodle.conf
+
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b58dfad6-5fc6-4703-8bcd-806477ed1038)
+
+где:
+ServerName - основное имя домена
+ServerAlias - дополнительное имя, по которому будет доступен сайт
+DocumentRoot - путь до проекта для этого домена
+AllowOverride All - когда сервер находит .htaccess файл (как определено AccessFileName) ему необходимо знать какие директивы, объявленные в том файле могут отменять ранее утановленную информацию доступа. Эта директива может быть установлена в None, т.е. чтобы сервер не читал файл .htaccess. Если она установленна в All - сервер будет допускать все директивы .htaccess файла.
+Options -Indexes +FollowSymLinks - означает, что если каталог является символьной ссылкой, перейдите по ссылке
+•	Создаём символьную ссылку из sites-available на sites-enabled:
+ln -s /etc/apache2/sites-available/moodle.conf /etc/sites-enabled/
+•	Проверяем синтаксис файла виртуального хоста:
+apachectl configtest
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/3fca823a-df67-4b76-a0d7-21f786bdfd00)
+
+•	Правим количество входных переменных, которые могут быть приняты в одном запросе, для работы Moodle - необходимо 5000, а значение в php.ini по умолчанию 1000:
+sed -i "s/;max_input_vars = 1000/max_input_vars = 5000/g" /etc/php/8.0/apache2/php.ini
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/98c2c4a3-bb02-4a80-bdc3-f89338ed7556)
+
+После можно переходить в браузер для установки Moodle по http://<IP | domain-name>/install.php
+HQ-R:
+•	В выбранном ранее протоколе динамической маршрутизации, в данном случае это OSPF - анонсируем сеть временного подключения:
+Для IPv4 
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/50dda30f-246b-465c-81f7-c37dace78358)
+
+Проверяем:
+CLI:
+•	связность с BR-SRV:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/df4d1379-9715-44d4-8f44-5fde294a50a8)
+
+•	добавляем запись в файл /etc/hosts:
+o	для обращения в Moodle по имени, можно также на HQ-SRV в DNS сервере добавить запись типа CNAME для BR-SRV, за место использования файла /etc/hosts:
+•	su -
+•	echo 192.168.200.2 moodle.demo.prof moodle >> /etc/hosts
+•	Установка Moodle через веб-интерфейс:
+o	Открываем firefox переходим на http://moodle.demo.prof - выбираем Язык - нажимаем Далее:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/7309ea47-b8ad-46e0-8a19-106b98e49eee)
+
+•	Подтверждаем пути - правим Каталог данных (в соответствии с созданной ранее директорией) - нажимаем Далее:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/08db3534-4ac5-4174-8406-4bde41b76f47)
+
+•	Выбираем драйвер баз данных MariaDB - нажимаем Далее:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/fb115237-f99c-4a5f-8116-5be1c22db8f7)
+
+•	Заполняем параметры ранее созданной Базы данных - пользователя БД, пароль и порт:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/6c736c35-d5af-4b21-a974-10ee48abecfb)
+
+•	нажимаем Продолжить:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/c412fa2b-997d-4232-a9c7-5cfa946e6f51)
+
+•	Нажимаем Продолжить:
+o	к настройке HTTPS можно вернуться после настройки Центра Сертификации
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/5010b9eb-1290-4681-a6a5-a8a1efc6aff0)
+
+•	заполняем необходимые сведения и нажимаем Обновить профиль:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/bb9dc0d0-ff7d-4f4d-8169-5066abcc12c1)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/55a88353-5c33-4852-a771-3b74cb5b3025)
+
+Заполняем необходимые сведения и нажимаем Сохранить изменения
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/bfd1f3fa-adea-46d8-8663-59a452547c87)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/97d01d75-c89b-40bf-9a51-5c0b724ec0d9)
+
+•	Создаём необходимых пользователей и групп - переходим на вкладку Администрирование:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/3623e652-386f-4745-b4f3-9619d4e27128)
+
+•	Создаём необходимых пользователей и групп - переходим на вкладку Администрирование:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/4b86f017-a024-4ceb-9894-92bc0904f062)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/705450cb-7eb3-4cb2-978f-dff038c4afb7)
+
+•	Нажимаем Добавить глобальную группу
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/6bd58a9c-4df9-48b2-b14b-8275714061a4)
+
+•	Даём название в соответствие с таблицей:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/9b2740ee-975c-4bbd-8b23-f6a51952dfae)
+
+•	Аналогичным образом создаём и другие группы, после чего проверяем:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b0a2ac8e-8a26-4f74-8666-ee2ffc94dad1)
+
+•	Создаём пользователей - выбираем Список пользователей:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/5951e8d5-861c-4ed7-a786-be95d9a98761)
+
+•	Нажимаем Добавить пользователя:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/dd782305-3f20-48b9-8ed5-bb4a041e189d)
+
+•	Заполняем необходимые сведения - нажимаем Создать пользователя:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/e4d77dcd-952f-44dd-a95e-04774fdd6bae)
+
+•	Аналогичным образом создаём и других пользователей, после чего проверяем:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/99fe6deb-0813-474e-a4f4-46f44179b266)
+
+•	Добавление пользователей в соответствующие группы:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/59d0c490-e755-4e65-83aa-fb2a3ef7946d)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/784d33c9-f086-4f3e-879f-4847f59fa5d7)
+
+Аналогичным образом и для всех остальных
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/ae9a3449-02dd-4f29-8612-a0c9177e99bf)
+
+Запустите сервис MediaWiki используя docker
+Задание:
+6. Запустите сервис MediaWiki используя docker на сервере HQ-SRV.
+•	a. Установите Docker и Docker Compose.
+•	b. Создайте в домашней директории пользователя файл wiki.yml для приложения MediaWiki:
+o	i. Средствами docker compose должен создаваться стек контейнеров с приложением MediaWiki и базой данных
+o	ii. Используйте два сервиса; 
+o	iii. Основной контейнер MediaWiki должен называться wiki и использовать образ mediawiki;
+o	iv. Файл LocalSettings.php с корректными настройками должен находиться в домашней папке пользователя и автоматически монтироваться в образ;
+o	v. Контейнер с базой данных должен называться db и использовать образ mysql;
+o	vi. Он должен создавать базу с названием mediawiki, доступную по стандартному порту, для пользователя wiki с паролем DEP@ssw0rd;
+o	vii. База должна храниться в отдельном volume с названием dbvolume.
+MediaWiki должна быть доступна извне через порт 8080.
+Выполнение:
+HQ-SRV:
+•	 Установка docker и docker-compose:
+apt install -y docker.io docker-compose
+•	Включаем и добавляем в автозагрузку службу docker:
+systemctl enable --now docker.service
+•	В домашней директории пользователя root создаём файл wiki.yml со следующим содержимым:
+nano ~/wiki.yml
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/66ebd90e-a198-41b2-95ad-d895721bef97)
+
+где:
+services — основной раздел, где мы будем создавать и описывать наши сервисы (контейнеры docker). В данном примере сервиса два: MediaWiki - для приложения mediawiki и database - для базы данных;
+container_name — имя, которое получит созданный контейнер;
+image — имя образа, который будет использоваться для создания контейнера;
+restart — поведения контейнера при падении;
+ports (внешняя публикация). С помощью данной опции мы можем указывать, на каких портах должен слушать контейнер и на какие порты должны пробрасываться запросы
+environment — задаем переменные окружения;
+volumes - проброс папок;
+links - ссылайтесь на контейнеры в другом сервисе. Укажите либо имя сервиса, либо псевдоним ссылки (SERVICE:ALIAS), либо просто имя сервиса.
+apt install –y mariadb-*
+
+P.S.
+После первоначальной настройки через Web-интерфейс с CLI загрузите LocalSettings.php в тот же каталог, что и эта wiki.yml и раскомментируйте следующую строку "# - ./LocalSettings.php:/var/www/html/LocalSettings.php" и используйте docker-compose для перезапуска службы mediawiki
+•	Чтобы отдельный volume для хранения базы данных имел правильное имя - создаём его средствами docker:
+docker volume create dbvolume
+•	Выполняем сборку и запуск стека контейнеров с приложением MediaWiki и базой данных описанных в файле wiki.yml:
+docker-compose -f wiki.yml up -d
+Проверяем:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b931ce8c-acf2-404f-8ef4-8f83dbb135f1)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/d341427f-ae73-4171-bbc6-7b70f04913c7)
+
+MediaWiki должна быть доступна извне через порт 8080
+HQ-R:
+•	добавляем проброс порта 8080 при обращение на внешний интерфейс (ens33) на порт 8080 HQ-SRV:
+o	через выбранный брандмауэр на моменте настройки NAT и проброса порта для SSH:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/ab13db73-8cb7-4b04-9bce-c528ffb88eb7)
+
+/etc/nftables
+после можно переходить в браузер для дальнейшей установки MediaWiki.
+CLI:
+•	добавляем запись в файл /etc/hosts:
+o	для обращения к MediaWiki по имени, можно также на HQ-SRV в DNS сервере добавить запись типа CNAME для HR-R, за место использования файла /etc/hosts:
+su -
+echo 11.11.11.11 mediawiki.demo.prof mediawiki >> /etc/hosts
+•	Переходим в браузер http://mediawiki.demo.first:8080/ для продолжения установки через веб-интерфейс - нажимаем set up the wiki:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/a414fbde-ed4e-414a-8960-4dde4eb07787)
+
+•	Выбираем необходимый Язык - нажимаем Далее:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/41a570eb-1b45-4b2c-b4a1-a41d6111aa50)
+
+•	После успешной проверки внешней среды - нажимаем Далее:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/1dafbc22-d620-41c4-87e8-4117b61a7c7b)
+
+•	Заполняем параметры подключение к Базе Данных в соответствие с заданными переменными окружения в wiki.yml, которые соответствуют требованиям задания:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/816c34b8-ad27-4483-9f51-0f8f659c8705)
+
+•	Заполняем необходимые сведения:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/aac1a748-bfbd-4855-88d7-3677f5066f04)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/7615f6a4-980b-4ca8-a866-0e5004353fe1)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/072f684f-eca8-446c-8299-cfd06071e23a)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/a7f7791b-5c68-4659-876e-07fc5d157b80)
+
+•	После чего будет автоматически скачен файл LocalSettings.php - который необходимо передать на HQ-SRV в домашнюю директорию пользователя root туда же где лежим wiki.yml:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/4199399a-5acb-47d9-ab64-7c8d096597f4)
+
+•	так как доступ с CLI по ssh до HQ-SRV - ограничен, передадим данный файл сперва на BR-R, т.к. на HQ-R - настроен проброс порта на HQ-SRV:
+systemctl enable --now sshd
+BR-R:
+•	Забираем файл LocalSettings.php с CLI:
+scp user@33.33.33.33:~/Загрузки/LocalSettings.php ./
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/6ac7e0b9-3dbe-4e19-b787-00639548a98e)
+
+•	Передаём его на HQ-SRV:
+scp LocalSettings.php admin@11.11.11.11:/tmp
+HQ-SRV:
+•	Проверяем:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/9aa9a4dd-cbc8-4431-91f0-bfa547c70831)
+
+•	Перемещаем в домашнюю директорию пользователя root:
+mv /tmp/LocalSettings.php ~/
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/aa2ae829-95a3-4dbc-a483-cd6392f9479e)
+
+•	Раскомментируем строку в файле wiki.yml:
+nano wiki.yml
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/6323d97d-9304-4d8d-b3e3-05f4ee719e8d)
+
+Перезапускаем сервисы средствами docker-compose:
+docker-compose -f wiki.yml stop
+docker-compose -f wiki.yml up -d
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/78108b14-62fb-4dcd-aea1-531d8fae40a4)
+
+CLI:
+•	Проверяем доступ к [http://mediawiki.demo.first:808](http://mediawiki.demo.first:8080/)0
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/771b0480-6d41-4cbd-b1f3-acda32facfdc)
+
+•	вход из под пользователя wiki с паролем DEP@ssw0rd:
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/3c3571df-b0ee-4ab2-91b3-ffd41ed80e54)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/b3dc15d8-b341-4424-8193-2d854902a4ba)
+
+УРА МОЛОДЦЫ
