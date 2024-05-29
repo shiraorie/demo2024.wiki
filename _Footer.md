@@ -3577,10 +3577,10 @@ cd ../
 cp -R moodle /var/www/html/
 •	Создаём необходимую структуру каталагов для корректной установки и работы Moodle:
 mkdir /var/moodledata
-chown -R nobody /var/moodledata
+chown -R www-data /var/moodledata
 chmod -R 777 /var/moodledata
 chmod -R 0755 /var/www/html/moodle
-chown -R apache2:apache2 /var/www/html/moodle
+chown -R www-data:www-data /var/www/html/moodle
 •	Описываем конфигурационный файл для веб-сервера Apache:
 Nano /etc/apache2/sites-available/moodle.conf
 
@@ -3724,10 +3724,15 @@ MediaWiki должна быть доступна извне через порт 
 Выполнение:
 HQ-SRV:
 •	 Установка docker и docker-compose:
+
 apt install -y docker.io docker-compose
+
 •	Включаем и добавляем в автозагрузку службу docker:
+
 systemctl enable --now docker.service
+
 •	В домашней директории пользователя root создаём файл wiki.yml со следующим содержимым:
+
 nano ~/wiki.yml
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/66ebd90e-a198-41b2-95ad-d895721bef97)
@@ -3745,10 +3750,14 @@ apt install –y mariadb-*
 
 P.S.
 После первоначальной настройки через Web-интерфейс с CLI загрузите LocalSettings.php в тот же каталог, что и эта wiki.yml и раскомментируйте следующую строку "# - ./LocalSettings.php:/var/www/html/LocalSettings.php" и используйте docker-compose для перезапуска службы mediawiki
+
 •	Чтобы отдельный volume для хранения базы данных имел правильное имя - создаём его средствами docker:
+
 docker volume create dbvolume
 •	Выполняем сборку и запуск стека контейнеров с приложением MediaWiki и базой данных описанных в файле wiki.yml:
+
 docker-compose -f wiki.yml up -d
+
 Проверяем:
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/b931ce8c-acf2-404f-8ef4-8f83dbb135f1)
