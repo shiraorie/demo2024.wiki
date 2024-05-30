@@ -1289,8 +1289,19 @@ Samba-tool domain provision --realm=demo.prof --domain=demo –adminpass=”PAss
 
 CLI:
 Ставим необходимые пакеты:
+
 Установим пакет task-auth-ad-sssd:
+
 apt-get update && apt-get install -y task-auth-ad-sssd
+
+У вас вылезет ошибка о конфликте с пакетом alterator-dateline, его необходимо удалить
+
+apt-get remove alterato-dateline
+
+После пропишем инсталл еще раз
+
+apt-get install -y task-auth-ad-sssd
+
 •	Переходим к редактированию временного соединения и в качестве DNS-сервера прописываем адрес HQ-SRV, а также указываем поисковый домен:
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/b6dbba96-68f9-45d2-bf98-1850220fbe5d)
