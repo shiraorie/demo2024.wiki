@@ -947,12 +947,12 @@ BR-R:
 BR-SRV
 Далее создаём необходимых пользователей
 
-
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/637d00d1-364e-4cd4-b332-3451db8880b2)
 
 CLI
 Либо статически, либо автоматически в зависимости от задания:
 В текущих настольных дистрибутивах ОС Альт в качестве штатного средства управления сетевыми интерфейсами по умолчанию применяется NetworkManager; при этом обеспечено его взаимодействие с etcnet, а средствами alterator-net-eth при необходимости возможно выбрать, какой именно интерфейс какой подсистемой обслуживается.
+
 Для настройки сети в MATE/Cinnamon/Xfce используется апплет NetworkManager. Он отображается в трее.
 Также в alterator необходимо указать, что в качестве сетевой подсистемы будет использываться именно он:
 •	Открываем "Пуск" -> открываем "Центр управления"также в поиске можно ввести cca)
@@ -965,7 +965,8 @@ CLI
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/21db3064-0ab0-46dd-aedd-d78b8727eec3)
 
 •	Выбираем интерфейс "ens33" ->нажимаем "Дополнительно" -> в качестве сетевой подсистемы выбираем "NetworkManager (native)", чтобы далее выполнять настройки через значок в трее -> нажимаем "ОК"
-o	аналогичные действия выполняем и для интерфейса "ens35"
+
+o	аналогичные действия выполняем и для интерфейса "ens19"
 	ens18 - в сторону ISP для доступа в Интернет
 	ens19 - для временного подключения с офисом HQ
 
@@ -993,6 +994,7 @@ o	ПКМ нажимаем на иконку в трее -> выбираем "П�
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/22987916-bf59-4358-b92d-9a8437d8ad5c)
 
 Ok -> Save
+
 •	вводим пароль пользователя "root" -> нажимаем "Авторизоваться"
 
 
@@ -1018,6 +1020,7 @@ Ok -> Save
 
 Создаем нового юзера 
 На клиенте создать необходимого пользователя можно через ЦУС -> выбрав вкладку "Локальные учётные записи"
+
 •	"Пуск" -> "Центр управления" -> "Центр управления системой (ЦУС)":
 
 
@@ -1040,6 +1043,7 @@ Ok -> Save
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/d77b25e2-543a-477f-b76f-9ae9d1c0a827)
 
 3. Скрипты и измерение пропускной способности
+
 Задача:
 Модуль 1: Выполнение работ по проектированию сетевой инфраструктуры
 5. Измерьте пропускную способность сети между двумя узлами HQ-R-ISP по средствам утилиты iperf 3. Предоставьте описание пропускной способности канала со скриншотами.
@@ -1047,10 +1051,15 @@ Ok -> Save
 Выполнение:
 HQ-R:
 •	Необходимо установить пакет "iperf3" для проверки пропускной способности сети между серверами:
+
 apt install -y iperf3
+
 •	Выполнить запуск службы iperf3:
+
 systemctl enable --now iperf3
+
 •	запустим iperf3 в режиме клиента, используя флаг -c, и укажем хост, на котором работает сервер -> ISP (11.11.11.1):
+
 iperf3 -c 11.11.11.1
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/72611071-a6ce-447a-8aad-41164359b4da)
@@ -1058,6 +1067,7 @@ iperf3 -c 11.11.11.1
 •	при помощи параметра "--get-server-output" - можно получить более детальный результат:
 •	
 o	если необходимо получить результаты сервера в выводе клиента
+
 •	при помощи параметра "--logfile /path/to/file" - можно указать путь к файлу в который записать вывод данной каманды в качестве отчёта
 HQ-R:
 Создаём файл по пути ~/backup-script.sh:
@@ -1117,7 +1127,9 @@ HQ-SRV:
 
 HQ-R:
 •	Включаем и добавляем в автозагрузку службу nftables(на всех машинах где она используется):
+
 systemctl enable --now nftables
+
 •	добавим цепочку "prerouting" в таблицу "nat"
 •	
 o	PREROUTING — предназначена для первичной обработки входящих пакетов, адресованных как непосредственно серверу, так и другим узлам сети. Сюда попадает абсолютно весь входящий трафик для дальнейшего анализа
@@ -1126,7 +1138,9 @@ o	PREROUTING — предназначена для первичной обраб
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/0e10d370-edeb-4c4b-8473-fd00cc0652ba)
 
 •	перезапускаем службу nftables:
+
 systemctl restart nftables
+
 Проверяем:
 BR-R:
 •	подключаемся по ssh под пользователем admin на внешний IPv4 и IPv6 адрес HQ-R, а попадаем на HQ-SRV:
@@ -1183,9 +1197,12 @@ BR-R:
 Выполнение:
 HQ-R:
 Настройка NTP сервера:
+
 •	Установим пакет [chrony](https://chrony-project.org/):
+
 apt install -y chrony
 •	Приводим конфигурационный файл "[chrony.conf](https://manpages.ubuntu.com/manpages/impish/man5/chrony.conf.5.html)" к следующему виду:
+
 nano /etc/chrony/chrony.conf
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/e49867da-8da0-4666-a0c1-ab295dd98b15)
@@ -1196,7 +1213,9 @@ hwtimestamp * - опция, чтобы сетевой интерфейс счи�
 local stratum 5 - устанавливаем для себя значение по stratum = 5;
 allow -    кому разрешается подключаться к серверу и запрашивать время: чтобы не перечеслять все используемые в задании IPv4 и IPv6 сети, используется 0/0 и ::/0; (закомментированный блок писать не надо, как пример описание всех используемых в задании сетей)
 •	Запускаем и добавляем в автозагрузку службу chronyd: И не забываем рестартать сервис
+
 systemctl enable --now chrony
+
 systemctl restart chrony
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/e3421ddc-0737-488e-8cfc-6cded320d835)
@@ -1206,6 +1225,7 @@ systemctl restart chrony
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/6c11acc8-c675-408d-8a1a-2ccfc3c1ef0c)
 
 •	Настроим московский часовой пояс (UTC +3):
+
 timedatectl set-timezone Europe/Moscow
 Проверяем:
 
@@ -1213,20 +1233,31 @@ timedatectl set-timezone Europe/Moscow
 
 Настройка NTP клиентов:
 HQ-SRV:
+
 •	Настроим московский часовой пояс (UTC +3):
+
 timedatectl set-timezone Europe/Moscow
+
 •	Установим пакет [chrony](https://chrony-project.org/):
+
 apt install -y chrony
+
 •	Приводим конфигурационный файл "[chrony.conf](https://manpages.ubuntu.com/manpages/impish/man5/chrony.conf.5.html)" к следующему виду:
+
 nano /etc/chrony/chrony.conf
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/da256d30-fe0c-41ed-abfd-5adfafd9810e)
 
 где:
+
 192.168.100.1 - IPv4 адрес HQ-R;
+
 •	Запускаем и добавляем в автозагрузку службу chronyd:
+
 systemctl enable --now chronyd
+
 systemctl restart chrony
+
 Проверяем:
 •	с клиента HQ-SRV:
 
@@ -1246,7 +1277,9 @@ BR-R | BR-SRV | CLI:
 Выполнение:
 HQ-SRV:
 Выбор домена - AD + Samba DC 
+
 apt install -y samba krb5-config winbind smbclient
+
 Появится синие окно не пугайтесь так и надо. В первой окне вписываем имя домена demo.prof, а во втором имя нашего сервера hq-srv
 1.	Проверяем что установлено имя в формате FQDN;
 2.	Задаём domainname;
@@ -1260,6 +1293,7 @@ apt install -y samba krb5-config winbind smbclient
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/047ec7ca-3ce1-4d23-b6b2-9df5313546ec)
 
 Samba-tool domain provision --realm=demo.prof --domain=demo –adminpass=”PAssw0rd” --dnsbackend=SAMBA_INTERNAL  --option=”dns forwrder=192.168.100.2:5353” --server-role=dc --use-rfc2307
+
 ВЫ МОЖЕТЕ НАПИСАТЬ ТОЛЬКО Samba-tool domain provision , А ОСТАЛЬНОЕ ОНО СПРОСИТ САМО
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/254fbd58-bcdb-48f7-bf40-849b7103117b)
@@ -1330,10 +1364,15 @@ apt-get install -y task-auth-ad-sssd
 CLI:
 На клиенте с граф. интерфейсом установим Модуль удаленного управления базой данных конфигурации (ADMC)
 •	Установим пакет admc:
+
 apt-get install -y admc
+
 •	Для использования ADMC необходимо предварительно получить ключ Kerberos для администратора домена. Получить ключ Kerberos можно, например, выполнив следующую команду:
+
 o	из под обычного пользователя
+
 kinit administrator
+
 •	Запуск ADMC осуществляется из меню запуска приложений: пункт Системные → ADMC или из командной строки (команда admc).
 
 o	На вкладке Computers в граф. режиме удобно отслеживать подключение к домену;
@@ -1371,7 +1410,9 @@ BR-SRV:
 Ставим необходимые пакеты:
 Установка\настройка Samba и ввод в домен
 Устанавливаем необходимые пакеты:
+
 apt install samba cifs-utils winbind libnss-winbind libpam-winbind krb5-user –y
+
 Конфигурационный файл Samba /etc/samba/smb.conf приводим к виду: 
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/2cb3810d-2c93-4fbc-956a-272adae8d4f0)
@@ -1397,10 +1438,15 @@ apt install samba cifs-utils winbind libnss-winbind libpam-winbind krb5-user –
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/84990021-5121-48e5-8af7-02898b18ce1f)
 
 Теперь можем вводить тачку в домен
+
 net ads join -U [Administrator@DEMO.PROF](mailto:Administrator@DEMO.PROF)
+
 Вывод об успешном присоединении к домену:
+
 Enter Administrator@DEMO.PROF's password:
+
 Using short domain name -- SYSOS
+
 Joined 'DATASTORE1' to dns domain 'DEMO.PROF'
 
 Проверяем что мы вошли для этого посмотрим что мы видим юзеров
@@ -1441,11 +1487,17 @@ o	iii. Admin_Files - только для пользователя Admin;
 Выполнение:
 HQ-SRV:
 Samba можно настроить как файловый сервер. Samba также можно настроить как сервер печати для совместного доступа к принтеру.
+
 •	Создаём директории для общих папок:
+
 mkdir /opt/{branch,network,admin}
+
 •	Задаём права на созданные директории:
+
 chmod 777 /opt/{branch,network,admin}
+
 •	Описываем общие папки для публикации по названиям в конфигурационном файле /etc/samba/smb.conf:
+
 nano /etc/samba/smb.conf
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/74f5692d-ee51-4596-bbb8-13668bd26de3)
@@ -1466,10 +1518,15 @@ systemctl restart samba
 Настраиваем автоматическое монтирование соответствующих каталогов для доменных пользователей:
 BR-SRV:
 •	Устанавливаем libpam_mount:
+
 apt install -y libpam_mount
+
 •	Так как общие ресурсы реализованы, через smb (CIFS) - установим пакет cifs-utils:
+
 apt install -y cifs-utils
+
 •	Устанавливаем правило монтирования ресурса в файле /etc/security/pam_mount.conf.xml:
+
 nano /etc/security/pam_mount.conf.xml
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/9a9155a8-a6a3-4503-be7e-039db643bd85)
@@ -1481,20 +1538,27 @@ path="" — имя файлового ресурса;
 mountpoint="/mnt/All_files" — путь монтирования.
 Проверяем:
 •	Заходим из под пользователя Admin
+
 •	Прописываем kinit вводи пароль, перезаходим:
+
 •	kinit [admin@DEMO.PROF](mailto:admin@DEMO.PROF)
+
 •	Login
+
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/5e8520ab-fcd1-4501-9242-9b9b46c32208)
 
 •	  
 kinit [Branch-admin@DEMO.PROF](mailto:Branch-admin@DEMO.PROF)
+
 Login 
 •	Заходим из под пользователя Branch admin:
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/841ef437-817b-47a5-834d-594acf6e5793)
 
 •	kinit [Network-admin@DEMO.PROF](mailto:Network-admin@DEMO.PROF)
+
 •	Login 
+
 •	Заходим из под пользователя Network admin:
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/fe2b4193-6eb2-4bf4-8fbf-348b94181693)
