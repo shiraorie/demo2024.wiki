@@ -1449,6 +1449,10 @@ Using short domain name -- SYSOS
 
 Joined 'DATASTORE1' to dns domain 'DEMO.PROF'
 
+Навсякий пожарный рестартнем винбинв
+
+systemctl restart winbind
+
 Проверяем что мы вошли для этого посмотрим что мы видим юзеров
 
 ![image](https://github.com/shiraorie/demo2024/assets/170707279/5c341f28-41c4-4b5c-bc80-70b690ad8fcf)
