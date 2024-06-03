@@ -3819,6 +3819,14 @@ apt install -y docker.io docker-compose
 
 systemctl enable --now docker.service
 
+Сделаем обманку
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/1f5d3d55-28ce-47b2-aa5b-c2ac956618fd)
+
+![image](https://github.com/shiraorie/demo2024/assets/170707279/8ebe9c9a-0f06-48c2-9e76-53a5d5be28ca)
+
+Рестартаем докер, если вам повезет то все будет ок, ну а если нет, то хвали вас аллах
+
 •	В домашней директории пользователя root создаём файл wiki.yml со следующим содержимым:
 
 nano ~/wiki.yml
